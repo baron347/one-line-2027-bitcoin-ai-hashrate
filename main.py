@@ -10,7 +10,10 @@ ENTRY = "By 31 Dec 2027, AI-optimized miners will push Bitcoin's hashrate past 2
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    out_dir = os.path.join(here, "output")
+    # The grader runs the program with the repository mounted read-only and
+    # sets MAKEFUN_OUTPUT_DIR to its writable output folder; honour it so
+    # the run works both there and locally.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.join(here, "output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
